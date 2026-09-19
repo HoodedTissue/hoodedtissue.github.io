@@ -6,7 +6,7 @@ export default function BlogIndex() {
 
   return (
     <>
-      <h3>blog</h3>
+      <h3>Blog</h3>
       <ul className="post-list">
         {posts.map((post) => (
           <li key={post.slug}>

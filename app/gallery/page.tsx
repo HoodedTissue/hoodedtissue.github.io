@@ -6,8 +6,8 @@ export default function GalleryPage() {
 
     return (
     <>
-        <h3>gallery</h3>
-        <p>a collection of photos that i have taken.</p>
+        <h3>Gallery</h3>
+        <p>photos taken by yours truly</p>
         <GalleryGrid photos={photos} />
     </>
   );

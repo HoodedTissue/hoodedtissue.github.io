@@ -24,23 +24,37 @@ export default function GalleryGrid({ photos }: { photos: Photo[] }) {
 
     const selected = selectedIndex !== null ? photos[selectedIndex] : null;
 
+    const renderPhoto = (photo: Photo, index: number) => (
+        <figure key={photo.src} onClick={() => setSelectedIndex(index)}>
+            <Image
+                src={photo.thumbSrc}
+                alt={photo.alt}
+                width={photo.width}
+                height={photo.height}
+                priority={index === 0}
+                loading={index === 0 ? "eager" : "lazy"}
+                sizes="(max-width: 600px) 50vw, 33vw"
+            />
+        </figure>
+    );
+
+    const renderColumns = (columnCount: number) => (
+        <div className="gallery-grid">
+            {Array.from({ length: columnCount }, (_, columnIndex) => (
+                <div className="gallery-column" key={columnIndex}>
+                    {photos
+                        .map((photo, index) => ({ photo, index }))
+                        .filter(({ index }) => index % columnCount === columnIndex)
+                        .map(({ photo, index }) => renderPhoto(photo, index))}
+                </div>
+            ))}
+        </div>
+    );
+
     return (
         <>
-            <div className="gallery-grid">
-                
-                {photos.map((photo, index) => (
-                    <figure key={photo.src} onClick={() =>setSelectedIndex(index)}>
-                        <Image
-                            src={photo.thumbSrc}
-                            alt={photo.alt}
-                            width={photo.width}
-                            height={photo.height}
-                            priority={index === 0}
-                            sizes="(max-width: 700px) 50vw, 175px"
-                        />
-                    </figure>
-                ))}
-            </div> 
+            <div className="gallery-grid-desktop">{renderColumns(3)}</div>
+            <div className="gallery-grid-mobile">{renderColumns(2)}</div>
 
             {selected && (
                 <div className="lightbox-overlay" onClick={() => setSelectedIndex(null)}>
