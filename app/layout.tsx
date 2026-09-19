@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import ThemeToggle from "./components/themetoggle";
 import Link from "next/link";
+import Script from "next/script";
 import "./globals.css";
 
 
@@ -18,9 +19,8 @@ export default function RootLayout({
     <html lang="en" suppressHydrationWarning>
       <head>
         <link rel="icon" href="/favicon.jpg"/>
-        <script
-          dangerouslySetInnerHTML={{
-            __html: `
+        <Script id="theme-init" strategy="beforeInteractive">
+          {`
               (function() {
                 const saved = localStorage.getItem("theme");
                 const isDark = saved === "dark" || (saved !== "light" && window.matchMedia("(prefers-color-scheme: dark)").matches);
@@ -28,9 +28,8 @@ export default function RootLayout({
                   document.documentElement.classList.add("dark");
                 }
               })();
-            `,
-          }}
-        />
+            `}
+        </Script>
       </head>
       <body>
         <div className="container">
