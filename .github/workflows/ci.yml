@@ -1,0 +1,29 @@
+name: CI
+
+# Runs on every push to a branch other than main, and on every pull request.
+# Pushes to main are already built by deploy.yml, which fails the deploy if
+# the build breaks. A green check here means the branch is safe to merge.
+on:
+  push:
+    branches-ignore: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+      - run: npm ci
+      - name: Lint
+        run: npm run lint
+      - name: Type-check
+        run: npm run typecheck
+      - name: Build
+        run: npm run build
