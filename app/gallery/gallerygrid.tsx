@@ -25,7 +25,7 @@ export default function GalleryGrid({ photos }: { photos: Photo[] }) {
     const selected = selectedIndex !== null ? photos[selectedIndex] : null;
 
     const renderPhoto = (photo: Photo, index: number) => (
-        <figure key={photo.src} onClick={() => setSelectedIndex(index)}>
+        <figure key={photo.src} className="m-0 cursor-pointer" onClick={() => setSelectedIndex(index)}>
             <Image
                 src={photo.thumbSrc}
                 alt={photo.alt}
@@ -34,14 +34,15 @@ export default function GalleryGrid({ photos }: { photos: Photo[] }) {
                 priority={index === 0}
                 loading={index === 0 ? "eager" : "lazy"}
                 sizes="(max-width: 600px) 50vw, 33vw"
+                className="block h-auto w-full"
             />
         </figure>
     );
 
     const renderColumns = (columnCount: number) => (
-        <div className="gallery-grid">
+        <div className="flex gap-3">
             {Array.from({ length: columnCount }, (_, columnIndex) => (
-                <div className="gallery-column" key={columnIndex}>
+                <div className="flex min-w-0 flex-1 flex-col gap-3" key={columnIndex}>
                     {photos
                         .map((photo, index) => ({ photo, index }))
                         .filter(({ index }) => index % columnCount === columnIndex)
@@ -53,13 +54,13 @@ export default function GalleryGrid({ photos }: { photos: Photo[] }) {
 
     return (
         <>
-            <div className="gallery-grid-desktop">{renderColumns(3)}</div>
-            <div className="gallery-grid-mobile">{renderColumns(2)}</div>
+            <div className="hidden sm:block">{renderColumns(3)}</div>
+            <div className="sm:hidden">{renderColumns(2)}</div>
 
             {selected && (
-                <div className="lightbox-overlay" onClick={() => setSelectedIndex(null)}>
+                <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/90" onClick={() => setSelectedIndex(null)}>
                     <button
-                        className="lightbox-close"
+                        className="absolute top-5 right-5 cursor-pointer text-3xl leading-none text-white"
                         onClick={(e) => {
                             e.stopPropagation();
                             setSelectedIndex(null);
@@ -70,7 +71,7 @@ export default function GalleryGrid({ photos }: { photos: Photo[] }) {
                         </button>
 
                     <button
-                        className="lightbox-prev"
+                        className="absolute top-1/2 left-5 -translate-y-1/2 cursor-pointer text-3xl leading-none text-white"
                         onClick={(e) => {
                             e.stopPropagation();
                             showPrev();
@@ -84,12 +85,12 @@ export default function GalleryGrid({ photos }: { photos: Photo[] }) {
                         alt={selected.alt} 
                         width={selected.width}
                         height={selected.height}
-                        className="lightbox-image"
+                        className="h-auto max-h-[90vh] w-auto max-w-[90vw] object-contain"
                         onClick={(e) => e.stopPropagation()}
                     />
     
                     <button
-                        className="lightbox-next"
+                        className="absolute top-1/2 right-5 -translate-y-1/2 cursor-pointer text-3xl leading-none text-white"
                         onClick={(e) => {
                             e.stopPropagation();
                             showNext();
