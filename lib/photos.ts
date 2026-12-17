@@ -1,6 +1,5 @@
 import fs from "fs";
 import path from "path";
-import { imageSize } from "image-size";
 
 const CLOUD_NAME = "qpiqswkp";
 
