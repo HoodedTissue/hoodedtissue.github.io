@@ -2,94 +2,122 @@
 @plugin "@tailwindcss/typography";
 
 /*
-  Dark mode is driven by a `dark` class on <html> (set by the inline script in
-  layout.tsx and by ThemeToggle), not by the media query alone. This tells
-  Tailwind's `dark:` variant to follow that class.
+  Dark mode follows a `dark` class on <html> (set before first paint by the
+  inline script in layout.tsx, and flipped by ThemeToggle), so Tailwind's
+  `dark:` variant follows that class instead of only the system setting.
 */
 @custom-variant dark (&:where(.dark, .dark *));
 
 /*
-  The site's palette lives in plain CSS custom properties, exactly like before.
-  Swapping them under `html.dark` is what switches the theme.
+  The whole palette. Old-web defaults on purpose: near-white paper, near-black
+  ink, and the browser's classic link blue that turns purple once visited.
+  Dark mode keeps the same roles with colors lightened for contrast.
 */
 :root {
-  --bg: #f8f9fa;
-  --text: #1a1c1e;
-  --text-muted: #666666;
-  --border: #e0e0e0;
-  --link-hover: #6791c9;
-  --code-bg: #eef0f2;
+  --paper: #fffffc;
+  --ink: #1b1b1b;
+  --ink-muted: #6b6b6b;
+  --rule: #e4e4df;
+  --code-bg: #f4f4ef;
+  --link: #0000ee;
+  --link-visited: #551a8b;
+  --link-hover: #0b57d0;
+  --image-outline: oklch(0 0 0 / 0.1);
 }
 
 html.dark {
-  --bg: #141413;
-  --text: #e8e6e3;
-  --text-muted: #a0a0a0;
-  --border: #2a2a2a;
-  --link-hover: #bc83e3;
-  --code-bg: #1e1e1c;
+  --paper: #161616;
+  --ink: #e6e6e1;
+  --ink-muted: #9a9a94;
+  --rule: #2c2c2a;
+  --code-bg: #1f1f1d;
+  --link: #8ab4f8;
+  --link-visited: #c58af9;
+  --link-hover: #aecbfa;
+  --image-outline: oklch(1 0 0 / 0.1);
+  color-scheme: dark;
 }
 
 /*
-  @theme turns those variables into Tailwind utilities: `bg-bg`, `text-fg`,
-  `text-muted`, `border-line`, `hover:text-accent`. Because each one points at a
-  variable, every utility follows the light/dark switch automatically.
+  @theme turns the variables into utilities (`bg-paper`, `text-ink`,
+  `text-muted`, `border-rule`, ...). Each one points at a variable, so every
+  utility follows the light/dark switch. Fonts live here too: swapping the
+  serif for something else is a one-line change.
 */
 @theme inline {
-  --color-bg: var(--bg);
-  --color-fg: var(--text);
-  --color-muted: var(--text-muted);
-  --color-line: var(--border);
-  --color-accent: var(--link-hover);
+  --color-paper: var(--paper);
+  --color-ink: var(--ink);
+  --color-muted: var(--ink-muted);
+  --color-rule: var(--rule);
   --color-code: var(--code-bg);
+  --color-link: var(--link);
 
-  --font-sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-  --font-serif: "Cormorant Garamond", ui-serif, Georgia, serif;
+  --font-serif: "Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua", Georgia, serif;
   --font-mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+
+  /* Strong ease-out: fast start, gentle landing. Used by every transition. */
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
 }
 
 @layer base {
-  html {
-    scrollbar-gutter: stable;
-  }
-
   body {
-    @apply bg-bg text-fg font-sans antialiased;
-    line-height: 1.7;
+    @apply bg-paper font-serif text-ink antialiased;
+    font-size: 1.125rem;
+    line-height: 1.65;
   }
 
   a {
-    @apply underline decoration-1 underline-offset-2 hover:text-accent;
+    color: var(--link);
+    text-decoration-line: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.15em;
+    transition-property: color, text-decoration-color;
+    transition-duration: 150ms;
+    transition-timing-function: ease;
+  }
+
+  a:visited {
+    color: var(--link-visited);
+  }
+
+  @media (hover: hover) {
+    a:hover {
+      color: var(--link-hover);
+      text-decoration-thickness: 2px;
+    }
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--link);
+    outline-offset: 2px;
   }
 }
 
-/*
-  The typography plugin styles everything inside `.prose` (blog posts). These
-  overrides point its colors at the site palette, so posts match the rest of the
-  site in both themes.
-*/
+/* Blog posts: point the typography plugin's colors at the palette above. */
 @utility prose-site {
-  --tw-prose-body: var(--text);
-  --tw-prose-headings: var(--text);
-  --tw-prose-links: var(--text);
-  --tw-prose-bold: var(--text);
-  --tw-prose-quotes: var(--text-muted);
-  --tw-prose-quote-borders: var(--border);
-  --tw-prose-hr: var(--border);
-  --tw-prose-bullets: var(--text-muted);
-  --tw-prose-counters: var(--text-muted);
-  --tw-prose-code: var(--text);
+  --tw-prose-body: var(--ink);
+  --tw-prose-headings: var(--ink);
+  --tw-prose-links: var(--link);
+  --tw-prose-bold: var(--ink);
+  --tw-prose-quotes: var(--ink-muted);
+  --tw-prose-quote-borders: var(--rule);
+  --tw-prose-hr: var(--rule);
+  --tw-prose-bullets: var(--ink-muted);
+  --tw-prose-counters: var(--ink-muted);
+  --tw-prose-code: var(--ink);
   --tw-prose-pre-bg: var(--code-bg);
-  --tw-prose-pre-code: var(--text);
-  --tw-prose-captions: var(--text-muted);
-  --tw-prose-th-borders: var(--border);
-  --tw-prose-td-borders: var(--border);
+  --tw-prose-pre-code: var(--ink);
+  --tw-prose-captions: var(--ink-muted);
+  --tw-prose-th-borders: var(--rule);
+  --tw-prose-td-borders: var(--rule);
+  font-size: inherit;
+  line-height: inherit;
 }
 
 /* Code blocks from rehype-pretty-code: Shiki writes both themes' colors as
-   variables, and we pick one based on the `dark` class. */
+   variables, and the `dark` class picks one. */
 [data-rehype-pretty-code-figure] pre {
-  @apply overflow-x-auto rounded-md border border-line px-4 py-3 text-sm;
+  @apply overflow-x-auto border border-rule px-4 py-3 font-mono text-sm;
 }
 
 [data-rehype-pretty-code-figure] code span {
@@ -98,4 +126,77 @@ html.dark {
 
 html.dark [data-rehype-pretty-code-figure] code span {
   color: var(--shiki-dark);
+}
+
+/* ---------------------------------------------------------------- motion --
+
+  Motion is kept to three places, each to stop a change from feeling abrupt:
+  pages fade in, the theme cross-fades, and the photo viewer eases open.
+  Opacity fades are gentle enough to keep for everyone; anything that moves
+  or scales only runs when the reader hasn't asked for reduced motion.
+*/
+
+/* Each page fades in on navigation (app/template.tsx re-mounts per route).
+   A one-time entrance, so a keyframe animation is the right tool. */
+@keyframes page-in {
+  from {
+    opacity: 0;
+  }
+}
+
+.page-enter {
+  animation: page-in 180ms var(--ease-out) both;
+}
+
+/* Full page loads (typing a URL, refreshing) cross-fade too, in browsers
+   that support cross-document view transitions. */
+@view-transition {
+  navigation: auto;
+}
+
+/* The theme toggle cross-fades the whole page through a view transition
+   (see ThemeToggle). Old and new snapshots blend over 200ms. */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: 200ms;
+  animation-timing-function: var(--ease-out);
+}
+
+/* Photo viewer: a native <dialog>. @starting-style gives it an entrance
+   without any JavaScript animation code. */
+.photo-dialog[open] {
+  opacity: 1;
+  transition-property: opacity, display, overlay;
+  transition-duration: 200ms;
+  transition-timing-function: var(--ease-out);
+  transition-behavior: allow-discrete;
+
+  @starting-style {
+    opacity: 0;
+  }
+}
+
+.photo-dialog::backdrop {
+  background: oklch(0 0 0 / 0.88);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .photo-dialog[open] img {
+    scale: 1;
+    transition: scale 200ms var(--ease-out);
+
+    @starting-style {
+      scale: 0.96;
+    }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .page-enter {
+    animation-duration: 120ms;
+  }
+
+  @view-transition {
+    navigation: none;
+  }
 }

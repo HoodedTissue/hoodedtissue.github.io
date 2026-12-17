@@ -20,14 +20,12 @@ export default function Home() {
         </p>
       </div>
 
-      <section className="mt-12">
-        <h2 className="mb-4 font-serif text-2xl">Recent posts</h2>
+      <section className="mt-10">
+        <h2 className="mb-3 text-xl font-bold">Recent posts</h2>
         <PostList posts={recentPosts} />
         {recentPosts.length > 0 && (
-          <p className="mt-4">
-            <Link href="/blog" className="text-muted">
-              all posts
-            </Link>
+          <p className="mt-3">
+            <Link href="/blog">all posts</Link>
           </p>
         )}
       </section>

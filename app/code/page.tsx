@@ -38,7 +38,7 @@ export default function Code() {
   return (
     <>
       <PageTitle>Code</PageTitle>
-      <ul className="space-y-6">
+      <ul className="space-y-5">
         {projects.map((project) => (
           <li key={project.repos[0].href}>
             <p>

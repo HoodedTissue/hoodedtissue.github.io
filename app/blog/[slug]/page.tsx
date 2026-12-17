@@ -25,9 +25,9 @@ export default async function PostPage({ params }: Props) {
 
   return (
     <article>
-      <header className="mb-8">
-        <h1 className="font-serif text-3xl">{post.title}</h1>
-        <time dateTime={post.dateTime} className="text-sm text-muted">
+      <header className="mb-6">
+        <h1 className="text-2xl font-bold">{post.title}</h1>
+        <time dateTime={post.dateTime} className="text-muted">
           {post.date}
         </time>
       </header>
