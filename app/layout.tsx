@@ -4,6 +4,7 @@ import Script from "next/script";
 import { Cormorant_Garamond } from "next/font/google";
 import ThemeToggle from "./components/themetoggle";
 import GitHubIcon from "./components/githubicon";
+import { site } from "@/lib/site";
 import "./globals.css";
 
 // next/font downloads the font at build time and serves it from this site,
@@ -16,11 +17,16 @@ const cormorant = Cormorant_Garamond({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL(site.url),
   title: {
-    default: "clark liang",
-    template: "%s · clark liang",
+    default: site.title,
+    template: `%s · ${site.title}`,
   },
-  description: "about me",
+  description: site.description,
+  // Lets feed readers and browsers discover the RSS feed from any page.
+  alternates: {
+    types: { "application/rss+xml": "/rss.xml" },
+  },
 };
 
 const navLinks = [
@@ -69,6 +75,9 @@ export default function RootLayout({
 
           <footer className="mt-16 flex items-center justify-center gap-2 border-t border-line pt-6 text-sm text-muted">
             <span>clark.liang[at]duke.edu</span>
+            <a href="/rss.xml" className="text-muted">
+              rss
+            </a>
             <a
               href="https://github.com/HoodedTissue"
               aria-label="GitHub"
