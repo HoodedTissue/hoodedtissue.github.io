@@ -1,20 +1,16 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import Script from "next/script";
-import { Cormorant_Garamond } from "next/font/google";
 import ThemeToggle from "./components/themetoggle";
 import GitHubIcon from "./components/githubicon";
 import { site } from "@/lib/site";
 import "./globals.css";
 
-// next/font downloads the font at build time and serves it from this site,
-// so there's no request to Google when someone visits and no layout shift.
-const cormorant = Cormorant_Garamond({
-  subsets: ["latin"],
-  weight: ["400", "500"],
-  variable: "--font-cormorant",
-  display: "swap",
-});
+// The serif font ships inside the repo's node_modules (Fontsource), so it's
+// served from this site with no request to Google and nothing to download at
+// build time.
+import "@fontsource/cormorant-garamond/400.css";
+import "@fontsource/cormorant-garamond/500.css";
 
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
@@ -41,7 +37,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="en" className={cormorant.variable} suppressHydrationWarning>
+    <html lang="en" suppressHydrationWarning>
       <head>
         <link rel="icon" href="/favicon.jpg" />
         {/* Runs before the page paints, so a dark-mode visitor never sees a white flash. */}
