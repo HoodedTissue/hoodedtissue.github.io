@@ -10,7 +10,8 @@
 
 /*
   The whole palette. Old-web defaults on purpose: near-white paper, near-black
-  ink, and the browser's classic link blue that turns purple once visited.
+  ink, and the browser's classic link blue. Visited links stay blue too (Clark's
+  choice), so the menu and footer never change colour as you click around.
   Dark mode keeps the same roles with colors lightened for contrast.
 */
 :root {
@@ -20,7 +21,6 @@
   --rule: #e4e4df;
   --code-bg: #f4f4ef;
   --link: #0000ee;
-  --link-visited: #551a8b;
   --link-hover: #0b57d0;
   --image-outline: oklch(0 0 0 / 0.1);
 }
@@ -32,7 +32,6 @@ html.dark {
   --rule: #2c2c2a;
   --code-bg: #1f1f1d;
   --link: #8ab4f8;
-  --link-visited: #c58af9;
   --link-hover: #aecbfa;
   --image-outline: oklch(1 0 0 / 0.1);
   color-scheme: dark;
@@ -74,10 +73,6 @@ html.dark {
     transition-property: color, text-decoration-color;
     transition-duration: 150ms;
     transition-timing-function: ease;
-  }
-
-  a:visited {
-    color: var(--link-visited);
   }
 
   @media (hover: hover) {
